@@ -1,8 +1,8 @@
 class Solution {
 
-    public static void expand(char[] chars, int left, int right, int[] result){
+    public static void expand(String s, int left, int right, int[] result){
 
-        while (left >= 0 && right < chars.length && chars[left] == chars[right]){
+        while (left >= 0 && right < s.length() && s.charAt(left) == s.charAt(right)){
             left--;
             right++;
         }
@@ -18,15 +18,14 @@ class Solution {
  
     public String longestPalindrome(String s) {
         int[] result = new int[]{0,0};
-        char[] chars = s.toCharArray();
 
-        for(int i = 0; i < chars.length; i++){
+        for(int i = 0; i < s.length(); i++){
 
             //Odd palindrome    
-            expand(chars, i, i, result);
+            expand(s, i, i, result);
 
             //Even palindrome
-            expand(chars, i, i+1, result);
+            expand(s, i, i+1, result);
         } 
         return s.substring(result[0], result[1] + 1);
     }
