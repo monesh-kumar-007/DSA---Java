@@ -10,7 +10,7 @@ class Solution {
         for(int right = 0; right < n; right++) {
             sum += nums[right];
 
-            while(sum >= target) {
+            while(sum >= target && left <= right) {
                 minLen = Math.min(minLen, right - left + 1);
                 sum -= nums[left];
                 left++;
