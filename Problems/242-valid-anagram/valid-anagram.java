@@ -6,13 +6,16 @@ class Solution {
             return false;
         }
 
+        // Array for only 26 chars...
         int[] map = new int[26];
 
+        // Performing ++ and -- parallely for both Strings s and t...
         for(int i = 0; i < s.length(); i++) {
             map[s.charAt(i) - 'a']++;
             map[t.charAt(i) - 'a']--;
         }
 
+        // At last, Checking if any char exists or not...
         for(int n : map) {
             if(n != 0) {
                 return false;
